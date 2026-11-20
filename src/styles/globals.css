@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 195 40% 97%;
+    --foreground: 200 70% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 200 70% 16%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 70% 16%;
+    --primary: 195 80% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 185 60% 94%;
+    --secondary-foreground: 195 70% 22%;
+    --muted: 190 35% 93%;
+    --muted-foreground: 195 30% 35%;
+    --accent: 175 65% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 190 45% 85%;
+    --input: 190 45% 85%;
+    --ring: 195 80% 38%;
+    --radius: 0.75rem;
+
+    --sage: 180 55% 88%;
+    --sage-deep: 195 75% 26%;
+    --sage-soft: 188 65% 95%;
+    --cream: 190 35% 98%;
+    --gold: 38 85% 52%;
+    --gold-soft: 40 80% 75%;
+    --rose: 336 78% 38%;
+    --rose-deep: 336 69% 30%;
+    --ink: 205 75% 15%;
+
+    --gradient-sage: linear-gradient(135deg, hsl(185 70% 94%), hsl(195 65% 84%));
+    --gradient-cream: linear-gradient(180deg, hsl(190 35% 98%), hsl(188 60% 94%));
+    --gradient-gold: linear-gradient(135deg, hsl(40 85% 62%), hsl(35 80% 48%));
+    --gradient-rose: linear-gradient(135deg, hsl(336 78% 38%), hsl(205 80% 30%));
+    --gradient-tropical: linear-gradient(135deg, #9D174D 0%, #BE185D 50%, #C58B2E 100%);
+
+    --shadow-elegant: 0 20px 60px -20px hsl(195 65% 25% / 0.25);
+    --shadow-soft: 0 8px 30px -10px hsl(195 50% 20% / 0.15);
+    --shadow-gold: 0 10px 40px -10px hsl(38 80% 50% / 0.35);
+    --transition-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Background Patterns */
+.bg-beach-vertical {
+  background-image: url('/assets/backgrounds/beach-bg-long.png') !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-repeat: repeat-y !important;
+  background-attachment: fixed !important;
+  min-height: 100vh;
+}
+
+@media (max-width: 1024px), (hover: none) {
+  .bg-beach-vertical {
+    background-attachment: scroll !important;
+  }
+}
+
+/* Gradients */
+.gradient-gold {
+  background: var(--gradient-gold);
+}
+
+.gradient-tropical {
+  background: var(--gradient-tropical);
+}
+
+/* Pigeon Flight Keyframes and Classes */
+@keyframes fly-left-to-right {
+  0% {
+    transform: translate3d(-20vw, 12vh, 0) rotate(-1deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(50vw, 10vh, 0) rotate(1deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(120vw, 16vh, 0) rotate(-1deg);
+    opacity: 1;
+  }
+}
+
+@keyframes fly-right-to-left {
+  0% {
+    transform: translate3d(120vw, 22vh, 0) scaleX(-1) rotate(1deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(45vw, 18vh, 0) scaleX(-1) rotate(-1deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-20vw, 25vh, 0) scaleX(-1) rotate(1deg);
+    opacity: 1;
+  }
+}
+
+@keyframes gentle-wing-sway {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+
+.pigeon-fly-l2r {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  pointer-events: none;
+  transform: translate3d(-300px, -300px, 0);
+  animation: fly-left-to-right 19s linear infinite;
+  will-change: transform;
+}
+
+.pigeon-fly-r2l {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  pointer-events: none;
+  transform: translate3d(120vw, -300px, 0);
+  animation: fly-right-to-left 22s linear infinite 2s;
+  will-change: transform;
+}
+
+.pigeon-sprite {
+  animation: gentle-wing-sway 2.5s ease-in-out infinite;
+  filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.12));
+}
+
+/* Readability Enhancements */
+.text-shadow-strong {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.text-shadow-gold {
+  text-shadow: 0 2px 8px rgba(197, 139, 46, 0.5);
+}
+
+.text-shadow-subtle {
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
+}
