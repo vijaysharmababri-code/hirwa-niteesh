@@ -91,8 +91,8 @@ export const CountdownSection: React.FC<CountdownSectionProps> = ({ onRevealed }
           <ScratchCard
             revealed={isRevealed}
             onRevealed={handleRevealed}
-            dateText={weddingData.couple.saveTheDateText}
-            coupleNames={`${weddingData.couple.bride.name} & ${weddingData.couple.groom.name}`}
+            dateText="1st January 2027"
+            hashtag="#NitzyReeva"
           />
         </div>
 

@@ -1,15 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { OpeningScreen } from '@/sections/OpeningScreen';
 import { HeroSection } from '@/sections/HeroSection';
 import { LoveStorySection } from '@/sections/LoveStorySection';
 import { CountdownSection } from '@/sections/CountdownSection';
 import { EventsSection } from '@/sections/EventsSection';
-import { FamilyBlessingsSection } from '@/sections/FamilyBlessingsSection';
 import { VenueSection } from '@/sections/VenueSection';
 import { RsvpSection } from '@/sections/RsvpSection';
 import { FooterSection } from '@/sections/FooterSection';
 import { PetalsOverlay } from '@/components/animations/PetalsOverlay';
-import { MusicPlayer } from '@/components/interactive/MusicPlayer';
+import { MusicPlayer, type MusicPlayerHandle } from '@/components/interactive/MusicPlayer';
 import { weddingData } from '@/data/weddingData';
 
 export const App: React.FC = () => {
@@ -17,12 +16,24 @@ export const App: React.FC = () => {
   const autoOpened = urlParams?.get('opened') === 'true';
 
   const [opened, setOpened] = useState<boolean>(autoOpened);
+  const [musicStarted, setMusicStarted] = useState(false);
+  const musicRef = useRef<MusicPlayerHandle>(null);
+  const startMusic = () => {
+    musicRef.current?.start();
+    setMusicStarted(true);
+  };
+  const finishOpening = useCallback(() => setOpened(true), []);
+
+  useEffect(() => {
+    if (autoOpened) window.dispatchEvent(new Event('invitation-ready'));
+  }, [autoOpened]);
 
   useEffect(() => {
     document.title = `${weddingData.couple.bride.name} & ${weddingData.couple.groom.name} - Wedding Invitation`;
   }, []);
 
   const scrollToInvitation = () => {
+    startMusic();
     document.getElementById('invitation')?.scrollIntoView({
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     });
@@ -34,14 +45,14 @@ export const App: React.FC = () => {
       <PetalsOverlay count={36} />
 
       {/* Background Audio with Floating Controls */}
-      <MusicPlayer play={opened} src={weddingData.assets.musicTrack} />
+      <MusicPlayer ref={musicRef} play={musicStarted} src={weddingData.assets.musicTrack} />
 
       {!autoOpened && (
-        <OpeningScreen onFinished={() => setOpened(true)} onContinue={scrollToInvitation} />
+        <OpeningScreen onOpen={startMusic} onFinished={finishOpening} onContinue={scrollToInvitation} />
       )}
 
       {opened && (
-        <main id="invitation" className="relative animate-fade-in w-full min-h-screen bg-beach-vertical">
+        <main id="invitation" onClickCapture={startMusic} className="relative animate-fade-in w-full min-h-screen bg-beach-vertical">
           <LoveStorySection />
 
           {/* Scratch-to-reveal Save the Date & Countdown Timer */}
@@ -52,9 +63,6 @@ export const App: React.FC = () => {
 
           {/* Detailed Events Schedule */}
           <EventsSection />
-
-          {/* Family & Elders Blessings */}
-          <FamilyBlessingsSection />
 
           {/* Destination Venue & Google Map */}
           <VenueSection />

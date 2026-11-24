@@ -6,6 +6,37 @@
     <title>Hirwa &amp; Nitesh - Wedding Invitation</title>
     <meta name="description" content="Wedding celebration of Hirwa &amp; Nitesh at Divine Hill Resort" />
     <meta name="author" content="Invitation Media" />
+    <!-- Inline so the loading screen is painted before the app or its assets load. -->
+    <style>
+      html, body { margin: 0; background: #eff8f7; }
+      body:has(#invitation-loader) { overflow: hidden; }
+      #invitation-loader {
+        position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+        padding: 24px; box-sizing: border-box; color: #244d55; text-align: center;
+        background: radial-gradient(ellipse at 15% 15%, #d4eee9, transparent 55%),
+          radial-gradient(ellipse at 85% 85%, #f4e4cf, transparent 55%), #f4faf8;
+        font-family: Georgia, serif; transition: opacity 450ms ease;
+      }
+      #invitation-loader.is-complete { opacity: 0; pointer-events: none; }
+      .loader-content { width: min(100%, 320px); }
+      .loader-seal {
+        width: 88px; height: 88px; margin: 0 auto 32px; display: grid; place-items: center;
+        border: 1px solid #bd9a60; border-radius: 50%; color: #9a7439;
+        box-shadow: 0 0 0 9px #ffffff66, 0 0 0 10px #bd9a6030;
+        animation: loader-breathe 2.4s ease-in-out infinite;
+      }
+      .loader-eyebrow { font: 12px/1.6 Arial, sans-serif; letter-spacing: .24em; text-transform: uppercase; }
+      .loader-title { margin: 12px 0 24px; font-size: clamp(24px, 6vw, 30px); font-weight: 400; line-height: 1.3; }
+      .loader-track { height: 3px; overflow: hidden; border-radius: 9px; background: #244d551a; }
+      #loader-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #6caaa5, #bd9a60); transition: width 100ms linear; }
+      #loader-percent { margin: 14px 0 22px; font: 14px/1.5 Arial, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .1em; }
+      .loader-note { margin: 0; font-size: 16px; font-style: italic; color: #59757a; }
+      @keyframes loader-breathe { 50% { transform: translateY(-5px); box-shadow: 0 0 0 13px #ffffff66, 0 0 0 14px #bd9a6020; } }
+      @media (prefers-reduced-motion: reduce) {
+        .loader-seal { animation: none; }
+        #invitation-loader, #loader-fill { transition: none; }
+      }
+    </style>
 
     <!-- OpenGraph / Social Meta Tags -->
     <meta property="og:type" content="website" />
@@ -16,17 +47,69 @@
     <meta name="twitter:title" content="Hirwa &amp; Nitesh - Wedding Invitation" />
     <meta name="twitter:description" content="Join us in celebrating the wedding of Hirwa &amp; Nitesh" />
 
-    <!-- Google Fonts: Great Vibes, Cormorant Garamond, Cinzel -->
+    <!-- Custom Fonts Preload -->
+    <link rel="preload" href="/fonts/AustralianMirages.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/Kurale-Regular.ttf" as="font" type="font/ttf" crossorigin />
+
+    <!-- Google Fonts: Cinzel Only -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
+      media="print" onload="this.media='all'"
     />
-    <script type="module" crossorigin src="/assets/index-C4EUZ-4f.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CxUEzBb9.css">
+    <script type="module" crossorigin src="/assets/index-BHDY0ZLe.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CXdMnZPG.css">
   </head>
   <body class="bg-background text-foreground antialiased selection:bg-rose/20 selection:text-rose-deep overflow-x-hidden">
-    <div id="root"></div>
+    <div id="invitation-loader" role="status" aria-live="polite">
+      <div class="loader-content">
+        <div class="loader-seal" aria-hidden="true">
+          <svg width="42" height="34" viewBox="0 0 42 34" fill="none" stroke="currentColor" stroke-width="1.3">
+            <rect x="2" y="4" width="38" height="27" rx="3" />
+            <path d="M3 6L21 20L39 6M3 29L15 18M39 29L27 18" />
+          </svg>
+        </div>
+        <p class="loader-eyebrow">A celebration of love</p>
+        <h1 class="loader-title">Preparing your invitation</h1>
+        <div id="loader-progress" class="loader-track" role="progressbar" aria-label="Preparing your invitation" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="loader-fill"></div>
+        </div>
+        <p id="loader-percent" aria-hidden="true">0%</p>
+        <p class="loader-note">Something beautiful awaits you</p>
+      </div>
+    </div>
+    <div id="root" inert></div>
+    <script>
+      (() => {
+        const loader = document.getElementById('invitation-loader');
+        const progress = document.getElementById('loader-progress');
+        const fill = document.getElementById('loader-fill');
+        const percent = document.getElementById('loader-percent');
+        const started = performance.now();
+        let value = 0;
+        let ready = false;
+        window.addEventListener('invitation-ready', () => { ready = true; }, { once: true });
+        // Estimated preparation progress; only complete once the opening is ready.
+        const timer = window.setInterval(() => {
+          const canFinish = ready && performance.now() - started >= 1100;
+          value = Math.min(canFinish ? 100 : 90, value + (canFinish ? 5 : Math.max(.15, (90 - value) * .045)));
+          const rounded = Math.floor(value);
+          fill.style.width = rounded + '%';
+          percent.textContent = rounded + '%';
+          progress.setAttribute('aria-valuenow', String(rounded));
+          if (value === 100) {
+            window.clearInterval(timer);
+            loader.querySelector('.loader-title').textContent = 'Your invitation is ready';
+            window.setTimeout(() => {
+              document.getElementById('root').removeAttribute('inert');
+              loader.classList.add('is-complete');
+              window.setTimeout(() => loader.remove(), 450);
+            }, 350);
+          }
+        }, 80);
+      })();
+    </script>
   </body>
 </html>

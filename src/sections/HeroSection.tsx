@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { useInView } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { PigeonAnimation } from '@/components/animations/PigeonAnimation';
 import { weddingData } from '@/data/weddingData';
 
@@ -41,32 +41,87 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* Hero Foreground Content */}
-      <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 pt-8 pb-[calc(2rem+44vh)] text-center space-y-2 sm:space-y-3">
+      <div className="relative z-10 min-h-screen flex flex-col items-center justify-start px-6 pt-4 sm:pt-6 pb-[calc(2rem+48vh)] text-center space-y-1.5 sm:space-y-2">
         {/* Ganesh Invocation */}
-        <div className="animate-fade-up">
+        <div className="animate-fade-up flex flex-col items-center">
+          <img
+            src="/assets/ganesh-logo.png"
+            alt="Lord Ganesha"
+            className="w-12 h-12 sm:w-14 sm:h-14 object-contain mb-1.5 drop-shadow-[0_1px_6px_rgba(255,255,255,0.9)]"
+          />
           <p className="font-serif-display italic text-xs sm:text-sm md:text-base tracking-[0.25em] text-amber-900 font-semibold [text-shadow:_0_1px_8px_rgba(255,255,255,0.95)]">
             {couple.elderBlessing}
           </p>
         </div>
 
-        {/* Auspicious Announcement */}
-        <div className="max-w-md mx-auto py-1 px-3 rounded-2xl bg-white/40 backdrop-blur-[2px] animate-fade-up delay-200">
-          <p className="font-serif-display text-xs sm:text-base text-charcoal-deep font-medium leading-relaxed [text-shadow:_0_1px_6px_rgba(255,255,255,0.95)]">
-            By the grace of god and the blessings of our elders, <br className="hidden sm:inline" />
-            solicit your gracious presence on the auspicious occasion of <br className="hidden sm:inline" />
-            the wedding celebration of
+        {/* Two Families Header */}
+        <div className="max-w-md mx-auto py-1 px-3 animate-fade-up delay-200 space-y-0.5">
+          <p className="font-serif-display italic text-xs sm:text-base text-amber-900 font-medium [text-shadow:_0_1px_6px_rgba(255,255,255,0.95)]">
+            Two Families, One Promise
+          </p>
+          <p className="font-cinzel text-[10px] sm:text-xs text-ocean-teal font-bold tracking-[0.3em] uppercase [text-shadow:_0_1px_6px_rgba(255,255,255,0.95)]">
+            INTRODUCING
+          </p>
+          <p className="font-script text-2xl sm:text-3xl text-pink-950 [text-shadow:_0_1px_8px_rgba(255,255,255,0.95)]">
+            The Families
           </p>
         </div>
 
         <div ref={namesRef} className="w-full max-w-5xl">
-          <h1 className={`grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-2 pt-1 font-script leading-tight text-rose-deep drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] sm:gap-x-6 ${entrance}`}>
-            <span className="whitespace-nowrap text-[clamp(1.375rem,6.2vw,5rem)]">{couple.bride.name}</span>
-            <span className="text-xl italic text-amber-800 sm:text-3xl">with</span>
-            <span className="whitespace-nowrap text-[clamp(1.375rem,6.2vw,5rem)]">{couple.groom.name}</span>
-          </h1>
-          <div className={`mt-1 grid grid-cols-2 gap-x-8 pb-4 font-serif-display text-xs font-medium text-slate-800 [text-shadow:_0_1px_8px_rgba(255,255,255,0.9)] sm:gap-x-20 sm:text-base ${entrance} [animation-delay:220ms]`}>
-            <p>({couple.bride.parents})</p>
-            <p>({couple.groom.parents})</p>
+          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-x-2 sm:gap-x-6 pt-1">
+            {/* Left Side: Groom (Nitesh) & Parents - animates Left to Right */}
+            <motion.div
+              initial={{ opacity: 0, x: -60 }}
+              animate={namesInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -60 }}
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+              className="text-center space-y-1"
+            >
+              <h1 className="whitespace-nowrap font-script leading-tight text-rose-deep drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] text-[clamp(1.5rem,6vw,4.5rem)]">
+                {couple.groom.name}
+              </h1>
+              <p className="font-serif-display text-[11px] sm:text-sm font-medium text-slate-800 [text-shadow:_0_1px_8px_rgba(255,255,255,0.9)] leading-snug">
+                ({couple.groom.parents})
+              </p>
+            </motion.div>
+
+            {/* Center: NH Logo instead of "with" */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.75 }}
+              animate={namesInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.75 }}
+              transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
+              className="flex flex-col items-center pt-0 sm:pt-2"
+            >
+              <img
+                src="/assets/decorations/nh-logo.png"
+                alt="NH Monogram"
+                className="w-16 h-16 sm:w-20 sm:h-20 object-contain drop-shadow-[0_2px_8px_rgba(255,255,255,0.9)]"
+              />
+              <div className="w-px h-5 sm:h-7 bg-gradient-to-b from-amber-600/70 to-transparent mt-1" aria-hidden="true" />
+            </motion.div>
+
+            {/* Right Side: Bride (Hirwa) & Parents - animates Right to Left */}
+            <motion.div
+              initial={{ opacity: 0, x: 60 }}
+              animate={namesInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 60 }}
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+              className="text-center space-y-1"
+            >
+              <h1 className="whitespace-nowrap font-script leading-tight text-rose-deep drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] text-[clamp(1.5rem,6vw,4.5rem)]">
+                {couple.bride.name}
+              </h1>
+              <p className="font-serif-display text-[11px] sm:text-sm font-medium text-slate-800 [text-shadow:_0_1px_8px_rgba(255,255,255,0.9)] leading-snug">
+                ({couple.bride.parents})
+              </p>
+            </motion.div>
+          </div>
+
+          {/* Bottom Poetic Lines */}
+          <div className={`mt-0.5 pb-2 space-y-0.5 font-serif-display italic text-xs sm:text-base text-charcoal-deep font-medium [text-shadow:_0_1px_8px_rgba(255,255,255,0.95)] ${entrance} [animation-delay:220ms]`}>
+            <p>Raised With Love</p>
+            <p>United By Destiny</p>
+            <p className="font-script not-italic text-xl sm:text-2xl text-rose-deep pt-0.5">
+              Together Forever
+            </p>
           </div>
         </div>
       </div>

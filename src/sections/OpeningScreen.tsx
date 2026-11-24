@@ -1,42 +1,73 @@
-import React, { useRef, useState, useCallback } from 'react';
+import React, { useRef, useState, useCallback, useEffect } from 'react';
 import { weddingData } from '@/data/weddingData';
 
 type Phase = 'ready' | 'playing' | 'ended';
 
 interface OpeningScreenProps {
+  onOpen: () => void;
   onFinished: () => void;
   onContinue: () => void;
 }
 
-export const OpeningScreen: React.FC<OpeningScreenProps> = ({ onFinished, onContinue }) => {
+export const OpeningScreen: React.FC<OpeningScreenProps> = ({ onOpen, onFinished, onContinue }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [phase, setPhase] = useState<Phase>('ready');
+  const [videoReady, setVideoReady] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
 
   const handleVideoEnd = useCallback(() => {
     setPhase('ended');
     onFinished();
   }, [onFinished]);
 
+  useEffect(() => {
+    if (videoFailed) handleVideoEnd();
+    if (videoReady || videoFailed) {
+      window.dispatchEvent(new Event('invitation-ready'));
+      return;
+    }
+    // Some mobile browsers do not preload video; never trap guests in the loader.
+    if (videoRef.current && videoRef.current.readyState >= 2) {
+      setVideoReady(true);
+      return;
+    }
+    const timeout = window.setTimeout(() => setVideoFailed(true), 15000);
+    return () => window.clearTimeout(timeout);
+  }, [videoReady, videoFailed, handleVideoEnd]);
+
   const handleTap = () => {
     const video = videoRef.current;
     if (phase !== 'ready' || !video) return;
 
     setPhase('playing');
+    video.muted = true;
+    video.defaultMuted = true;
     video.play().catch(handleVideoEnd);
+    // Start the audible track last, while still inside the user's tap handler.
+    onOpen();
   };
 
   return (
-    <div className="relative h-dvh w-full overflow-hidden bg-black">
+    <div className="relative h-dvh w-full overflow-hidden bg-gradient-to-br from-[#d4eee9] via-[#f4faf8] to-[#f4e4cf]">
+      {videoFailed && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 px-6 text-center text-sage-deep">
+          <p className="font-cinzel text-sm tracking-[0.2em] uppercase">Together with our families</p>
+          <h1 className="font-serif-display text-5xl">{weddingData.couple.bride.name} &amp; {weddingData.couple.groom.name}</h1>
+          <p className="font-serif-display text-xl">Your invitation is ready</p>
+        </div>
+      )}
       {/* Envelope Video — always visible, starts paused on first frame */}
       <video
         ref={videoRef}
         src={weddingData.assets.envelopeVideo}
-        className="absolute inset-0 w-full h-full object-cover"
+        className={`absolute inset-0 w-full h-full object-cover ${videoReady && !videoFailed ? '' : 'invisible'}`}
         playsInline
         muted
         preload="auto"
+        onLoadedData={() => setVideoReady(true)}
+        onCanPlay={() => setVideoReady(true)}
         onEnded={handleVideoEnd}
-        onError={handleVideoEnd}
+        onError={() => setVideoFailed(true)}
       />
 
       {/* Tap to Play overlay — shown before video starts */}

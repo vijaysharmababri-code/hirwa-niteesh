@@ -36,6 +36,18 @@ export const FooterSection: React.FC = () => {
           {couple.hashtag}
         </p>
       </div>
+
+      <p className="absolute bottom-4 inset-x-0 z-10 text-center text-[11px] sm:text-xs text-white/85 font-serif-display tracking-wide [text-shadow:_0_1px_4px_rgba(0,0,0,0.9)]">
+        Crafted by{' '}
+        <a
+          href="https://www.instagram.com/pureloveproduction"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-amber-200 hover:text-white underline underline-offset-4 transition-colors font-semibold"
+        >
+          PureLoveProduction
+        </a>
+      </p>
     </footer>
   );
 };

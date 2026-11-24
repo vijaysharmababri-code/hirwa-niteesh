@@ -11,14 +11,14 @@ interface ScratchCardProps {
   revealed: boolean;
   onRevealed: () => void;
   dateText?: string;
-  coupleNames?: string;
+  hashtag?: string;
 }
 
 export const ScratchCard: React.FC<ScratchCardProps> = ({
   revealed,
   onRevealed,
-  dateText,
-  coupleNames = 'Hirwa & Nitesh',
+  dateText = '1st January 2027',
+  hashtag = '#NitzyReeva',
 }) => {
   const shineId = useId();
   const [hasStarted, setHasStarted] = useState(false);
@@ -132,10 +132,13 @@ export const ScratchCard: React.FC<ScratchCardProps> = ({
         </svg>
 
         {revealed ? (
-          <div className="absolute inset-x-[12%] top-[24%] flex animate-fade-in flex-col items-center gap-1 text-[#8e2854]" aria-live="polite">
-
-            <h3 className="font-script text-3xl leading-tight sm:text-4xl">{dateText}</h3>
-            <p className="font-serif-display text-base font-semibold italic sm:text-lg">{coupleNames}</p>
+          <div className="absolute inset-x-[10%] top-[30%] sm:top-[32%] flex animate-fade-in flex-col items-center justify-center text-center gap-1.5" aria-live="polite">
+            <h3 className="font-script text-3xl sm:text-4xl md:text-[2.6rem] leading-tight text-[#831843] [text-shadow:_0_1px_4px_rgba(231,111,121,0.25)]">
+              {dateText}
+            </h3>
+            <p className="font-cinzel text-sm sm:text-base font-bold tracking-[0.2em] text-[#087E8B] uppercase">
+              {hashtag}
+            </p>
           </div>
         ) : (
           <canvas

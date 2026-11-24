@@ -83,9 +83,11 @@ export default {
         },
       },
       fontFamily: {
-        script: ["'Great Vibes'", "cursive"],
-        "serif-display": ["'Cormorant Garamond'", "serif"],
+        script: ["'Australian Mirages'", "'Great Vibes'", "cursive"],
+        "serif-display": ["'Kurale'", "'Cormorant Garamond'", "serif"],
         cinzel: ["'Cinzel'", "serif"],
+        sans: ["'Kurale'", "'Cormorant Garamond'", "sans-serif"],
+        body: ["'Kurale'", "'Cormorant Garamond'", "serif"],
       },
       borderRadius: {
         lg: "var(--radius)",
