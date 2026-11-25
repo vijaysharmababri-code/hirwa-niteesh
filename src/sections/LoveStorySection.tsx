@@ -18,7 +18,7 @@ const slides: Slide[] = [
   },
   {
     id: 'stethoscope',
-    src: '/assets/love%20story%20section/WhatsApp%20Image%202026-11-20%20at%206.10.10%20PM.jpeg',
+    src: '/assets/love%20story%20section/stethoscope-usask.jpg',
     story: 'Proud moments, shared dreams, and a lifetime of support.',
     objectPosition: 'center 20%',
   },

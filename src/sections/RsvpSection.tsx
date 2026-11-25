@@ -2,26 +2,56 @@ import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { Heart, CheckCircle2, User, Phone, Users, MessageSquare, Send } from 'lucide-react';
 import { Button } from '@/components/common/Button';
+import { weddingData } from '@/data/weddingData';
 
 export const RsvpSection: React.FC = () => {
   const [submitted, setSubmitted] = useState<boolean>(false);
+  const [submitting, setSubmitting] = useState<boolean>(false);
+  const [error, setError] = useState<string>('');
   const [attending, setAttending] = useState<'yes' | 'no'>('yes');
   const [name, setName] = useState<string>('');
   const [phone, setPhone] = useState<string>('');
   const [guests, setGuests] = useState<string>('2 Guests');
   const [blessings, setBlessings] = useState<string>('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setError('');
+    setSubmitting(true);
 
-    // Fire celebration confetti
-    confetti({
-      particleCount: 130,
-      spread: 85,
-      origin: { y: 0.6 },
-      colors: ['#F9A8D4', '#fbbf24', '#ffffff', '#9D174D', '#E76F79'],
-    });
+    const sheetUrl = weddingData.rsvpSheetUrl?.trim();
+
+    try {
+      if (sheetUrl) {
+        await fetch(sheetUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+            attending: attending === 'yes' ? 'Joyfully Accept' : 'Regretfully Decline',
+            name: name.trim(),
+            phone: phone.trim(),
+            guests: attending === 'yes' ? guests.trim() : '0',
+            blessings: blessings.trim(),
+          }),
+        });
+      }
+
+      setSubmitted(true);
+
+      // Fire celebration confetti
+      confetti({
+        particleCount: 130,
+        spread: 85,
+        origin: { y: 0.6 },
+        colors: ['#F9A8D4', '#fbbf24', '#ffffff', '#9D174D', '#E76F79'],
+      });
+    } catch {
+      setError('Could not save your RSVP right now. Please try again in a moment.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -163,16 +193,23 @@ export const RsvpSection: React.FC = () => {
               />
             </div>
 
+            {error && (
+              <p role="alert" className="text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-4 py-2.5 text-center font-serif-display">
+                {error}
+              </p>
+            )}
+
             {/* Submit Button */}
             <div className="pt-2 text-center">
               <Button
                 type="submit"
                 variant="gold"
                 size="lg"
-                className="w-full sm:w-auto rounded-full px-10 py-6 shadow-gold hover:scale-105 transition-all duration-300 font-serif-display text-base font-semibold flex items-center justify-center gap-2"
+                disabled={submitting}
+                className="w-full sm:w-auto rounded-full px-10 py-6 shadow-gold hover:scale-105 transition-all duration-300 font-serif-display text-base font-semibold flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 <Send className="h-4 w-4" />
-                <span>Send RSVP Response</span>
+                <span>{submitting ? 'Sending RSVP...' : 'Send RSVP Response'}</span>
               </Button>
             </div>
           </form>

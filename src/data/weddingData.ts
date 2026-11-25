@@ -41,6 +41,7 @@ export interface WeddingData {
     googleMapsUrl: string;
   };
   events: EventItem[];
+  rsvpSheetUrl?: string;
   assets: {
     logo: string;
     pigeon: string;
@@ -153,6 +154,7 @@ export const weddingData: WeddingData = {
       bg: "/assets/illustrations/Golden Floral Palace Reception.png",
     },
   ],
+  rsvpSheetUrl: "",
   assets: {
     logo: "/assets/decorations/nh-logo.png",
     pigeon: "/assets/decorations/pigeon.png",
