@@ -11,34 +11,22 @@ interface Slide {
 
 const slides: Slide[] = [
   {
-    id: 'garba',
-    src: '/assets/love%20story%20section/garba-dancing.jpg',
-    story: 'Dancing through life, hand in hand, heart to heart.',
-    objectPosition: 'center 20%',
-  },
-  {
-    id: 'blossoms',
-    src: '/assets/love%20story%20section/blossoms-forever.jpg',
-    story: 'Among a thousand blossoms, I found my forever.',
-    objectPosition: 'center 45%',
-  },
-  {
-    id: 'two-smiles',
-    src: '/assets/love%20story%20section/two-smiles-endless-love.jpg',
-    story: 'Two smiles, one heart, endless love.',
-    objectPosition: 'center 25%',
-  },
-  {
     id: 'adventure',
     src: '/assets/love%20story%20section/adventure-bike.jpg',
     story: 'Every adventure is better with you by my side.',
     objectPosition: 'center 40%',
   },
   {
-    id: 'sunset-heart',
-    src: '/assets/love%20story%20section/sunset-heart.jpg',
-    story: 'Two hearts, one sunset, a lifetime of love.',
-    objectPosition: 'center 28%',
+    id: 'stethoscope',
+    src: '/assets/love%20story%20section/WhatsApp%20Image%202026-11-20%20at%206.10.10%20PM.jpeg',
+    story: 'Proud moments, shared dreams, and a lifetime of support.',
+    objectPosition: 'center 20%',
+  },
+  {
+    id: 'garba',
+    src: '/assets/love%20story%20section/garba-dancing.jpg',
+    story: 'Dancing through life, hand in hand, heart to heart.',
+    objectPosition: 'center 20%',
   },
   {
     id: 'magic-moment',
@@ -53,16 +41,28 @@ const slides: Slide[] = [
     objectPosition: 'center 35%',
   },
   {
+    id: 'two-smiles',
+    src: '/assets/love%20story%20section/two-smiles-endless-love.jpg',
+    story: 'Two smiles, one heart, endless love.',
+    objectPosition: 'center 25%',
+  },
+  {
+    id: 'blossoms',
+    src: '/assets/love%20story%20section/blossoms-forever.jpg',
+    story: 'Among a thousand blossoms, I found my forever.',
+    objectPosition: 'center 45%',
+  },
+  {
     id: 'new-dreams',
     src: '/assets/love%20story%20section/new-dreams-journeys.jpg',
     story: 'New dreams, new journeys, always together.',
     objectPosition: 'center 42%',
   },
   {
-    id: 'friendship',
-    src: '/assets/love%20story%20section/WhatsApp%20Image%202026-11-20%20at%206.09.38%20PM.jpeg',
-    story: 'It all started with a beautiful friendship',
-    objectPosition: 'center center',
+    id: 'sunset-heart',
+    src: '/assets/love%20story%20section/sunset-heart.jpg',
+    story: 'Two hearts, one sunset, a lifetime of love.',
+    objectPosition: 'center 28%',
   },
 ];
 

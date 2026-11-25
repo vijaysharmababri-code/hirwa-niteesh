@@ -21,29 +21,52 @@ export const OpeningScreen: React.FC<OpeningScreenProps> = ({ onOpen, onFinished
   }, [onFinished]);
 
   useEffect(() => {
-    if (videoFailed) handleVideoEnd();
-    if (videoReady || videoFailed) {
-      window.dispatchEvent(new Event('invitation-ready'));
-      return;
+    // Dispatch immediately so mobile browsers that defer video preload never block the UI.
+    window.dispatchEvent(new Event('invitation-ready'));
+  }, []);
+
+  useEffect(() => {
+    if (videoFailed) {
+      handleVideoEnd();
     }
-    // Some mobile browsers do not preload video; never trap guests in the loader.
-    if (videoRef.current && videoRef.current.readyState >= 2) {
-      setVideoReady(true);
-      return;
-    }
-    const timeout = window.setTimeout(() => setVideoFailed(true), 15000);
-    return () => window.clearTimeout(timeout);
-  }, [videoReady, videoFailed, handleVideoEnd]);
+  }, [videoFailed, handleVideoEnd]);
+
+  // Safety net: if a device stalls after tapping Play, never trap the guest on the opening screen.
+  useEffect(() => {
+    if (phase !== 'playing') return;
+    const stallTimeout = window.setTimeout(() => {
+      const v = videoRef.current;
+      if (!v || v.paused || v.ended || v.readyState < 2) {
+        handleVideoEnd();
+      }
+    }, 8000);
+    return () => window.clearTimeout(stallTimeout);
+  }, [phase, handleVideoEnd]);
 
   const handleTap = () => {
     const video = videoRef.current;
-    if (phase !== 'ready' || !video) return;
+    if (phase !== 'ready') return;
+    if (!video) {
+      onOpen();
+      handleVideoEnd();
+      return;
+    }
 
     setPhase('playing');
     video.muted = true;
     video.defaultMuted = true;
-    video.play().catch(handleVideoEnd);
-    // Start the audible track last, while still inside the user's tap handler.
+    video.playsInline = true;
+
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // Retry once after ensuring load(), otherwise gracefully proceed to invitation.
+        video.load();
+        video.muted = true;
+        video.play().catch(handleVideoEnd);
+      });
+    }
+    // Start the audible track inside the user's tap handler.
     onOpen();
   };
 
@@ -56,16 +79,21 @@ export const OpeningScreen: React.FC<OpeningScreenProps> = ({ onOpen, onFinished
           <p className="font-serif-display text-xl">Your invitation is ready</p>
         </div>
       )}
-      {/* Envelope Video — always visible, starts paused on first frame */}
+      {/* Envelope Video — always visible, plays inline across iOS/Android/in-app WebViews */}
       <video
         ref={videoRef}
         src={weddingData.assets.envelopeVideo}
-        className={`absolute inset-0 w-full h-full object-cover ${videoReady && !videoFailed ? '' : 'invisible'}`}
+        className={`absolute inset-0 w-full h-full object-cover ${videoFailed ? 'hidden' : ''}`}
         playsInline
+        webkit-playsinline="true"
+        x5-playsinline="true"
         muted
         preload="auto"
+        disablePictureInPicture
+        disableRemotePlayback
         onLoadedData={() => setVideoReady(true)}
         onCanPlay={() => setVideoReady(true)}
+        onPlaying={() => setVideoReady(true)}
         onEnded={handleVideoEnd}
         onError={() => setVideoFailed(true)}
       />

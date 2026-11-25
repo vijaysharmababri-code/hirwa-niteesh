@@ -81,9 +81,9 @@ export const FamilyBlessingsSection: React.FC = () => {
                 D/O
               </p>
               <p className="font-serif-display text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
-                Mrs. Sonal R Koshik &amp;
+                Mrs. Sonal R Kaushik &amp;
                 <br />
-                Dr. Ram Chandra Koshik
+                Dr. Ram Chandra Kaushik
               </p>
             </motion.div>
           </div>

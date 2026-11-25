@@ -56,10 +56,10 @@ export const weddingData: WeddingData = {
   couple: {
     bride: {
       name: "Hirwa",
-      parents: "D/O Mrs. Sonal R Koshik & Dr. Ram Chandra Koshik",
+      parents: "D/O Mrs. Sonal R Kaushik & Dr. Ram Chandra Kaushik",
     },
     groom: {
-      name: "Nitesh",
+      name: "Niteesh",
       parents: "S/O Dr. Chanda Jain & Mr. Hamendra Kr Jain",
     },
     hashtag: "#NitzyReeva",
@@ -70,7 +70,7 @@ export const weddingData: WeddingData = {
   },
   family: {
     title: "WITH LOVE & BLESSINGS",
-    heading: "The Koshik & Jain Families",
+    heading: "The Kaushik & Jain Families",
     subtitle: "Eagerly awaiting your gracious presence to celebrate our joy!",
     complimentsTitle: "WITH BEST COMPLIMENTS FROM",
     compliments: "All Relatives & Friends",
@@ -160,6 +160,6 @@ export const weddingData: WeddingData = {
     beachBgFooter: "/assets/backgrounds/beach-bg.png",
     heroIllustration: "/assets/illustrations/hero-couple.png",
     musicTrack: "/audio/mangal-rang.mp3",
-    envelopeVideo: "/assets/evalope intro-final.mp4",
+    envelopeVideo: "/assets/envelope-intro.mp4",
   },
 };
