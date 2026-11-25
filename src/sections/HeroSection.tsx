@@ -79,8 +79,10 @@ export const HeroSection: React.FC = () => {
               <h1 className="whitespace-nowrap font-script leading-tight text-rose-deep drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] text-[clamp(1.5rem,6vw,4.5rem)]">
                 {couple.groom.name}
               </h1>
-              <p className="font-serif-display text-[11px] sm:text-sm font-medium text-slate-800 [text-shadow:_0_1px_8px_rgba(255,255,255,0.9)] leading-snug">
-                ({couple.groom.parents})
+              <p className="font-serif-display text-[10px] sm:text-sm font-medium text-slate-800 [text-shadow:_0_1px_8px_rgba(255,255,255,0.9)] leading-snug">
+                (S/O Dr. Chanda Jain &amp;
+                <br />
+                <span className="whitespace-nowrap">Mr. Hamendra Kr. Jain)</span>
               </p>
             </motion.div>
 
@@ -109,8 +111,10 @@ export const HeroSection: React.FC = () => {
               <h1 className="whitespace-nowrap font-script leading-tight text-rose-deep drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] text-[clamp(1.5rem,6vw,4.5rem)]">
                 {couple.bride.name}
               </h1>
-              <p className="font-serif-display text-[11px] sm:text-sm font-medium text-slate-800 [text-shadow:_0_1px_8px_rgba(255,255,255,0.9)] leading-snug">
-                ({couple.bride.parents})
+              <p className="font-serif-display text-[10px] sm:text-sm font-medium text-slate-800 [text-shadow:_0_1px_8px_rgba(255,255,255,0.9)] leading-snug">
+                (D/O Mrs. Sonal R Kaushik &amp;
+                <br />
+                <span className="whitespace-nowrap">Dr. Ramchandra H Kaushik)</span>
               </p>
             </motion.div>
           </div>

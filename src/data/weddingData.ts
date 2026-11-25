@@ -57,11 +57,11 @@ export const weddingData: WeddingData = {
   couple: {
     bride: {
       name: "Hirwa",
-      parents: "D/O Mrs. Sonal R Kaushik & Dr. Ram Chandra Kaushik",
+      parents: "D/O Mrs. Sonal R Kaushik & Dr. Ramchandra H Kaushik",
     },
     groom: {
       name: "Niteesh",
-      parents: "S/O Dr. Chanda Jain & Mr. Hamendra Kr Jain",
+      parents: "S/O Dr. Chanda Jain & Mr. Hamendra Kr. Jain",
     },
     hashtag: "#NitzyReeva",
     saveTheDateText: "1st January 2027",

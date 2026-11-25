@@ -83,7 +83,7 @@ export const FamilyBlessingsSection: React.FC = () => {
               <p className="font-serif-display text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
                 Mrs. Sonal R Kaushik &amp;
                 <br />
-                Dr. Ram Chandra Kaushik
+                Dr. Ramchandra H Kaushik
               </p>
             </motion.div>
           </div>
