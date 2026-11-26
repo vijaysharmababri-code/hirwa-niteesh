@@ -20,8 +20,14 @@ export const FooterSection: React.FC = () => {
           WITH LOVE
         </p>
 
-        <h3 className="font-script text-5xl sm:text-6xl text-white mt-2 [text-shadow:_0_3px_12px_rgba(0,0,0,0.95)]">
-          {couple.bride.name} &amp; {couple.groom.name}
+        <h3 className="flex items-center justify-center gap-2.5 sm:gap-4 font-script text-5xl sm:text-6xl text-white mt-2 [text-shadow:_0_3px_12px_rgba(0,0,0,0.95)]">
+          <span>{couple.bride.name}</span>
+          <img
+            src="/assets/decorations/nh-logo.png"
+            alt="NH Monogram"
+            className="w-12 h-12 sm:w-14 sm:h-14 object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] shrink-0"
+          />
+          <span>{couple.groom.name}</span>
         </h3>
 
         <div className="my-4 flex items-center justify-center">
