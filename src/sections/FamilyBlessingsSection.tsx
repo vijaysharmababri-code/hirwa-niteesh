@@ -29,7 +29,7 @@ export const FamilyBlessingsSection: React.FC = () => {
         {/* 3-Column Families & NH Monogram Card */}
         <div className="mt-6 bg-white/90 backdrop-blur-md border border-amber-200/80 rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-10 shadow-card max-w-3xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-6 md:gap-8">
-            {/* Groom & Parents (Left) - animates Left to Right */}
+            {/* Bride & Parents (Left) - animates Left to Right */}
             <motion.div
               initial={{ opacity: 0, x: -60 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -38,15 +38,15 @@ export const FamilyBlessingsSection: React.FC = () => {
               className="text-center space-y-1"
             >
               <h3 className="font-script text-3xl sm:text-4xl text-rose-deep leading-tight">
-                {couple.groom.name}
+                {couple.bride.name}
               </h3>
               <p className="font-cinzel text-[11px] sm:text-xs text-amber-700 font-bold tracking-widest uppercase">
-                S/O
+                D/O
               </p>
               <p className="font-serif-display text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
-                Dr. Chanda &amp;
+                Mrs. Sonal R Kaushik &amp;
                 <br />
-                Mr. Hamendra Kr. Jain
+                Dr. Ramchandra H Kaushik
               </p>
             </motion.div>
 
@@ -66,7 +66,7 @@ export const FamilyBlessingsSection: React.FC = () => {
               <div className="hidden md:block w-px h-8 bg-gradient-to-b from-amber-400/80 to-transparent mt-2" aria-hidden="true" />
             </motion.div>
 
-            {/* Bride & Parents (Right) - animates Right to Left */}
+            {/* Groom & Parents (Right) - animates Right to Left */}
             <motion.div
               initial={{ opacity: 0, x: 60 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -75,15 +75,15 @@ export const FamilyBlessingsSection: React.FC = () => {
               className="text-center space-y-1"
             >
               <h3 className="font-script text-3xl sm:text-4xl text-rose-deep leading-tight">
-                {couple.bride.name}
+                {couple.groom.name}
               </h3>
               <p className="font-cinzel text-[11px] sm:text-xs text-amber-700 font-bold tracking-widest uppercase">
-                D/O
+                S/O
               </p>
               <p className="font-serif-display text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
-                Mrs. Sonal R Kaushik &amp;
+                Dr. Chanda &amp;
                 <br />
-                Dr. Ramchandra H Kaushik
+                Mr. Hamendra Kr. Jain
               </p>
             </motion.div>
           </div>

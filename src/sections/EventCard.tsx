@@ -49,7 +49,7 @@ export const EventCard: React.FC<EventItem> = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.65, delay: 0.1, ease }}
-            className="whitespace-nowrap font-script text-[clamp(2.25rem,8.8vw,3.5rem)] sm:text-6xl md:text-7xl lg:text-5xl xl:text-6xl text-white [text-shadow:_0_3px_12px_rgba(0,0,0,0.98),_0_1px_4px_rgba(0,0,0,0.95)] leading-tight pt-1 pb-1"
+            className="text-balance font-script text-[clamp(2rem,7.5vw,3.25rem)] sm:text-5xl md:text-6xl lg:text-5xl text-white [text-shadow:_0_3px_12px_rgba(0,0,0,0.98),_0_1px_4px_rgba(0,0,0,0.95)] leading-tight pt-1 pb-1"
           >
             {title}
           </motion.h3>

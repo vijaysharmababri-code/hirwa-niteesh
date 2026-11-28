@@ -69,7 +69,7 @@ export const HeroSection: React.FC = () => {
 
         <div ref={namesRef} className="w-full max-w-5xl">
           <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-x-2 sm:gap-x-6 pt-1">
-            {/* Left Side: Groom (Nitesh) & Parents - animates Left to Right */}
+            {/* Left Side: Bride (Hirwa) & Parents - animates Left to Right */}
             <motion.div
               initial={{ opacity: 0, x: -60 }}
               animate={namesInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -60 }}
@@ -77,12 +77,12 @@ export const HeroSection: React.FC = () => {
               className="text-center space-y-1"
             >
               <h1 className="whitespace-nowrap font-script leading-tight text-rose-deep drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] text-[clamp(1.5rem,6vw,4.5rem)]">
-                {couple.groom.name}
+                {couple.bride.name}
               </h1>
               <p className="font-serif-display text-[10px] sm:text-sm font-medium text-slate-800 [text-shadow:_0_1px_8px_rgba(255,255,255,0.9)] leading-snug">
-                (S/O Dr. Chanda Jain &amp;
+                (D/O Mrs. Sonal R Kaushik &amp;
                 <br />
-                <span className="whitespace-nowrap">Mr. Hamendra Kr. Jain)</span>
+                <span className="whitespace-nowrap">Dr. Ramchandra H Kaushik)</span>
               </p>
             </motion.div>
 
@@ -101,7 +101,7 @@ export const HeroSection: React.FC = () => {
               <div className="w-px h-5 sm:h-7 bg-gradient-to-b from-amber-600/70 to-transparent mt-1" aria-hidden="true" />
             </motion.div>
 
-            {/* Right Side: Bride (Hirwa) & Parents - animates Right to Left */}
+            {/* Right Side: Groom (Niteesh) & Parents - animates Right to Left */}
             <motion.div
               initial={{ opacity: 0, x: 60 }}
               animate={namesInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 60 }}
@@ -109,12 +109,12 @@ export const HeroSection: React.FC = () => {
               className="text-center space-y-1"
             >
               <h1 className="whitespace-nowrap font-script leading-tight text-rose-deep drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] text-[clamp(1.5rem,6vw,4.5rem)]">
-                {couple.bride.name}
+                {couple.groom.name}
               </h1>
               <p className="font-serif-display text-[10px] sm:text-sm font-medium text-slate-800 [text-shadow:_0_1px_8px_rgba(255,255,255,0.9)] leading-snug">
-                (D/O Mrs. Sonal R Kaushik &amp;
+                (S/O Dr. Chanda Jain &amp;
                 <br />
-                <span className="whitespace-nowrap">Dr. Ramchandra H Kaushik)</span>
+                <span className="whitespace-nowrap">Mr. Hamendra Kr. Jain)</span>
               </p>
             </motion.div>
           </div>
