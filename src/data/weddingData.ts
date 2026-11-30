@@ -144,8 +144,8 @@ export const weddingData: WeddingData = {
       bg: "/assets/illustrations/panigraha-sanskar.jpg",
     },
     {
-      id: "vadaai",
-      title: "Vadaai",
+      id: "vidaai",
+      title: "Vidaai",
       description: "With teary smiles and heartfelt blessings, a new journey begins.",
       day: "Friday",
       date: "1 January 2027",
